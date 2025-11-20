@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌌 CurioQuest - Explore, Experiment, Grow!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); 
+            --dark-blue: #2c3e50; --light-blue: #3498db; --purple: #9b59b6; 
+            --green: #2ecc71; --yellow: #f1c40f; --orange: #e67e22; --red: #e74c3c; 
+            --text-dark: #2c3e50; --text-light: #ecf0f1; 
+            --shadow: 0 10px 30px rgba(0,0,0,0.2); --shadow-light: 0 5px 15px rgba(0,0,0,0.1); 
+        }
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); 
+            background-size: 400% 400%; 
+            animation: gradient 15s ease infinite; 
+            min-height: 100vh; 
+            color: var(--text-dark); 
+            overflow-x: hidden; 
+            display: flex;
+            flex-direction: column;
+        }
+        @keyframes gradient { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+        .floating-shapes { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: -1; 
+            overflow: hidden; 
+        }
+        .shape { 
+            position: absolute; 
+            border-radius: 50%; 
+            background: rgba(255,255,255,0.08); 
+            animation: float 6s ease-in-out infinite; 
+        }
+        .shape-1 { width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s; }
+        .shape-2 { width: 120px; height: 120px; top: 60%; left: 80%; animation-delay: 1s; }
+        .shape-3 { width: 60px; height: 60px; top: 80%; left: 20%; animation-delay: 2s; }
+        .shape-4 { width: 100px; height: 100px; top: 20%; left: 70%; animation-delay: 3s; }
+        .shape-5 { width: 70px; height: 70px; top: 70%; left: 60%; animation-delay: 4s; }
+        @keyframes float { 
+            0%,100% { transform: translateY(0) rotate(0deg); } 
+            50% { transform: translateY(-20px) rotate(10deg); } 
+        }
+        .app-header { 
+            background: rgba(255,255,255,0.95); 
+            padding: 1rem 2rem; 
+            box-shadow: var(--shadow-light); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        .header-content { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            cursor: pointer; 
+            transition: transform 0.3s ease; 
+        }
+        .logo:hover { transform: scale(1.05); }
+        .logo-icon { font-size: 2rem; }
+        .logo-text { 
+            font-family: 'Comfortaa', cursive; 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            background: var(--primary-gradient); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+        }
+        .user-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        .user-welcome { 
+            font-weight: 600; 
+            color: var(--text-dark); 
+        }
+        .xp-badge { 
+            background: var(--warning-gradient); 
+            color: white; 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-weight: 600; 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            box-shadow: var(--shadow-light); 
+        }
+        .app-container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 2rem; 
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #app { 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(10px); 
+            border-radius: 20px; 
+            padding: 3rem; 
+            box-shadow: var(--shadow); 
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+        .welcome-container {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .welcome-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 3px solid #e0e0e0;
+            border-radius: 50px;
+            margin: 2rem auto;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .name-input:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+            transform: scale(1.05);
+        }
+        .button { 
+            display:inline-flex; 
+            align-items:center; 
+            gap:8px; 
+            background:var(--primary-gradient); 
+            color:white; 
+            padding:15px 30px; 
+            margin:10px; 
+            border-radius:25px; 
+            cursor:pointer; 
+            font-weight:600; 
+            text-align:center; 
+            transition:all 0.3s ease; 
+            box-shadow:var(--shadow-light); 
+            border:none; 
+            font-family:'Quicksand',sans-serif; 
+            font-size:1.1rem; 
+        }
+        .button:hover { 
+            transform: translateY(-3px) scale(1.05); 
+            box-shadow: var(--shadow); 
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 3rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--light-blue);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        /* Game Section Styles */
+        .gravity-container, .sandbox-container, .competition-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .simulation-box, .game-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .simulation-box {
+            border-left: 5px solid var(--light-blue);
+        }
+        
+        .game-box {
+            border-left: 5px solid var(--yellow);
+        }
+        
+        .simulation-box:hover, .game-box:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .simulation-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .simulation-canvas {
+            width: 100%;
+            height: 200px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .simulation-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .planet-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .planet-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .planet-btn.active {
+            background: var(--light-blue);
+            color: white;
+            border-color: var(--light-blue);
+        }
+        
+        .data-display {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+            text-align: left;
+        }
+        
+        .prize-indicator {
+            background: var(--warning-gradient);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .feature-levels { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 20px; 
+            margin: 30px 0; 
+        }
+        
+        .level-card { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 20px; 
+            box-shadow: var(--shadow-light); 
+            text-align: center; 
+            transition: all 0.3s ease; 
+            cursor: pointer;
+        }
+        
+        .level-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow); 
+        }
+        
+        .level-icon { 
+            font-size: 3rem; 
+            margin-bottom: 15px; 
+        }
+        
+        .locked { 
+            opacity: 0.6; 
+            filter: grayscale(1); 
+        }
+        
+        .app-footer { 
+            background: rgba(44,62,80,0.9); 
+            color: var(--text-light); 
+            padding:1.5rem 2rem; 
+            text-align:center; 
+            margin-top: auto;
+        }
+        
+        .footer-links { 
+            display:flex; 
+            justify-content:center; 
+            gap:15px; 
+            margin-top:10px; 
+        }
+        
+        .footer-btn { 
+            background: rgba(255,255,255,0.1); 
+            color: white; 
+            border:none; 
+            padding:8px 16px; 
+            border-radius:20px; 
+            cursor:pointer; 
+            transition:all 0.3s ease; 
+            display:flex; 
+            align-items:center; 
+            gap:5px; 
+        }
+        
+        .footer-btn:hover { 
+            background: rgba(255,255,255,0.2); 
+            transform: translateY(-2px); 
+        }
+
+        /* Memory Game Styles */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .memory-cell {
+            width: 60px;
+            height: 60px;
+            background: #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+        
+        .memory-cell.active {
+            background: var(--light-blue);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .memory-cell.correct {
+            background: var(--green);
+            color: white;
+        }
+        
+        .memory-cell.wrong {
+            background: var(--red);
+            color: white;
+        }
+
+        /* Magnetism Styles */
+        .magnet-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .magnet-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .magnet-btn.active {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+        
+        .magnet-btn.attract {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .magnet-btn.repel {
+            background: #e67e22;
+            color: white;
+            border-color: #e67e22;
+        }
+
+        /* Competition Game Styles */
+        .math-input {
+            width: 80px;
+            padding: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .physics-option {
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .physics-option:hover {
+            background: #f8f9fa;
+        }
+
+        .physics-option.selected {
+            background: var(--light-blue);
+            color: white;
+            border-color: var(--light-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+    </div>
+
+    <header class="app-header" id="appHeader" style="display: none;">
+        <div class="header-content">
+            <div class="logo" onclick="renderMap()">
+                <span class="logo-icon">🌌</span>
+                <span class="logo-text">CurioQuest</span>
+            </div>
+            <div class="user-info" id="userInfo">
+                <span class="user-welcome">Welcome, <span id="userName"></span>!</span>
+                <div class="xp-badge">
+                    <i class="fas fa-star"></i>
+                    <span id="userXP">0</span> XP
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <div id="app">
+            <!-- Content will be loaded here -->
+        </div>
+    </main>
+
+    <footer class="app-footer" id="appFooter" style="display: none;">
+        <div class="footer-content">
+            <p>🎓 "The mind is not a vessel to be filled, but a fire to be kindled." - Plutarch</p>
+            <div class="footer-links">
+                <button class="footer-btn" onclick="renderMap()"><i class="fas fa-map"></i> Map</button>
+                <button class="footer-btn" onclick="renderGarden()"><i class="fas fa-seedling"></i> Garden</button>
+                <button class="footer-btn" onclick="renderLeaderboard()"><i class="fas fa-trophy"></i> Leaderboard</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // User data
+        let currentUser = null;
+        
+        // Feature progression data
+        const featureLevels = {
+            gravity: { current: 1, max: 5, xp: 0, unlocked: true },
+            patterns: { current: 1, max: 5, xp: 0, unlocked: false },
+            sandbox: { current: 1, max: 5, xp: 0, unlocked: true },
+            competition: { current: 1, max: 3, xp: 0, unlocked: true }
+        };
+
+        // Gravity constants for different planets (m/s²)
+        const gravityConstants = {
+            earth: 9.8,
+            moon: 1.6,
+            mars: 3.7
+        };
+
+        // Animation variables
+        let freeFallInterval;
+        let pendulumInterval;
+        let bounceInterval;
+        let planetInterval;
+        let currentPlanet = 'earth';
+        
+        // Sandbox variables
+        let sandboxBalls = [];
+        let sandboxGravityEnabled = true;
+        let sandboxPhysicsReversed = false;
+        let magnetismMode = 'off'; // 'off', 'attract', 'repel'
+        let magnetismInterval;
+        
+        // Memory Game variables
+        let memorySequence = [];
+        let playerSequence = [];
+        let memoryLevel = 1;
+        let memoryScore = 0;
+        let memoryGameActive = false;
+        let memoryShowingPattern = false;
+
+        // Math Game variables
+        let mathGameActive = false;
+        let mathScore = 0;
+        let mathTimeLeft = 30;
+        let mathInterval;
+        let currentMathAnswer = 0;
+
+        // Physics Quiz variables
+        let physicsQuestions = [
+            {
+                question: "What is the acceleration due to gravity on Earth?",
+                options: ["5.8 m/s²", "9.8 m/s²", "11.2 m/s²"],
+                correct: 1
+            },
+            {
+                question: "Which planet has the strongest gravity?",
+                options: ["Mars", "Earth", "Jupiter"],
+                correct: 2
+            },
+            {
+                question: "What force keeps planets in orbit around the sun?",
+                options: ["Magnetism", "Gravity", "Electricity"],
+                correct: 1
+            },
+            {
+                question: "What is the SI unit of force?",
+                options: ["Joule", "Newton", "Watt"],
+                correct: 1
+            },
+            {
+                question: "Which of these is NOT a state of matter?",
+                options: ["Solid", "Liquid", "Energy"],
+                correct: 2
+            }
+        ];
+        let currentPhysicsQuestion = 0;
+        let physicsScore = 0;
+
+        // Welcome Page
+        function renderWelcome() {
+            document.getElementById("app").innerHTML = `
+                <div class="welcome-container">
+                    <div class="welcome-title">🌌 CurioQuest</div>
+                    <div class="welcome-subtitle">Explore, Experiment, Grow Your Curiosity!</div>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🌍</div>
+                            <div class="feature-title">Gravity Playground</div>
+                            <p>Explore physics through interactive experiments with gravity, pendulums, and bouncing balls</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🌀</div>
+                            <div class="feature-title">Impossible Sandbox</div>
+                            <p>Break physics rules to understand reality better with water flowing uphill and magnetic wood</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🏆</div>
+                            <div class="feature-title">Competitions</div>
+                            <p>Test your skills with reaction time tests, memory challenges, and physics quizzes</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 2rem 0;">
+                        <input type="text" id="userNameInput" class="name-input" placeholder="Enter your explorer name" maxlength="20">
+                        <div class="button" onclick="registerUser()">
+                            <i class="fas fa-rocket"></i> Begin Your Journey
+                        </div>
+                    </div>
+                    
+                    <div style="color: #666; font-size: 0.9rem; margin-top: 2rem;">
+                        <p>Join thousands of curious minds exploring the wonders of science!</p>
+                    </div>
+                </div>
+            `;
+            
+            // Add enter key support
+            document.getElementById('userNameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    registerUser();
+                }
+            });
+            
+            // Hide header and footer on welcome page
+            document.getElementById('appHeader').style.display = 'none';
+            document.getElementById('appFooter').style.display = 'none';
+        }
+
+        function registerUser() {
+            const nameInput = document.getElementById('userNameInput');
+            const userName = nameInput.value.trim();
+            
+            if (!userName) {
+                alert('Please enter your name to begin your adventure!');
+                nameInput.focus();
+                return;
+            }
+            
+            if (userName.length < 2) {
+                alert('Please enter a name with at least 2 characters!');
+                nameInput.focus();
+                return;
+            }
+            
+            // Create user object
+            currentUser = {
+                name: userName,
+                xp: 0,
+                level: 1,
+                garden: { plant: 'seed', growth: 0 },
+                interests: [],
+                achievements: ['First Steps']
+            };
+            
+            // Show success animation
+            nameInput.style.borderColor = '#2ecc71';
+            nameInput.style.transform = 'scale(1.02)';
+            
+            // Update UI
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userXP').textContent = currentUser.xp;
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('appHeader').style.display = 'block';
+            document.getElementById('appFooter').style.display = 'block';
+            
+            // Show welcome message
+            setTimeout(() => {
+                renderMap();
+                showNotification(`🚀 Welcome to CurioQuest, ${currentUser.name}! Ready to explore?`);
+            }, 800);
+        }
+
+        function showNotification(message) {
+            // Create a simple notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success-gradient);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                z-index: 1000;
+                animation: slideInRight 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Main Map
+        function renderMap() {
+            document.getElementById("app").innerHTML = `
+                <div class="fade-in">
+                    <h2>🗺 Your Learning Map</h2>
+                    <p>Welcome back, <strong>${currentUser.name}</strong>! Where would you like to explore today?</p>
+                    
+                    <div class="feature-levels">
+                        <!-- Gravity Playground -->
+                        <div class="level-card ${featureLevels.gravity.unlocked ? '' : 'locked'}" 
+                             onclick="${featureLevels.gravity.unlocked ? 'renderGravityLevels()' : 'showNotification(\"Complete previous features first!\")'}">
+                            <div class="level-icon">🌍</div>
+                            <h3>Gravity Playground</h3>
+                            <p>Explore gravity through interactive experiments</p>
+                            <p>Level ${featureLevels.gravity.current} of ${featureLevels.gravity.max}</p>
+                        </div>
+                        
+                        <!-- Sandbox Simulator -->
+                        <div class="level-card ${featureLevels.sandbox.unlocked ? '' : 'locked'}" 
+                             onclick="${featureLevels.sandbox.unlocked ? 'renderSandboxLevels()' : 'showNotification(\"Reach Level 2 to unlock!\")'}">
+                            <div class="level-icon">🌀</div>
+                            <h3>Impossible Sandbox</h3>
+                            <p>Break physics rules to understand reality</p>
+                            <p>Level ${featureLevels.sandbox.current} of ${featureLevels.sandbox.max}</p>
+                        </div>
+                        
+                        <!-- Competitions -->
+                        <div class="level-card ${featureLevels.competition.unlocked ? '' : 'locked'}" 
+                             onclick="${featureLevels.competition.unlocked ? 'renderCompetitionLevels()' : 'showNotification(\"Reach 50 XP to unlock!\")'}">
+                            <div class="level-icon">🏆</div>
+                            <h3>Competitions</h3>
+                            <p>Compete with peers for real prizes</p>
+                            <p>Level ${featureLevels.competition.current} of ${featureLevels.competition.max}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <div class="button" onclick="renderGarden()">🌱 My Progress Garden</div>
+                        <div class="button" onclick="renderLeaderboard()">🏆 Creative Leaderboard</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Enhanced Gravity Playground with Multiple Simulations
+        function renderGravityLevels() {
+            document.getElementById("app").innerHTML = `
+                <div class="fade-in">
+                    <h2>🌍 Gravity Playground</h2>
+                    <p>Explore how gravity works through interactive experiments</p>
+                    
+                    <div class="gravity-container">
+                        <!-- Free-Fall Simulator -->
+                        <div class="simulation-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-arrow-down"></i>
+                                <h3>Free-Fall Simulator</h3>
+                            </div>
+                            <p>Watch an object fall with acceleration due to gravity</p>
+                            <div class="simulation-canvas" id="freeFallCanvas">
+                                <div id="freeFallBall" style="position:absolute; top:0; left:50%; transform:translateX(-50%); width:30px; height:30px; background: linear-gradient(45deg, #e17055, #d63031); border-radius:50%;"></div>
+                            </div>
+                            <div class="data-display" id="freeFallData">
+                                Time: 0s | Velocity: 0 m/s | Distance: 0 m
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startFreeFall()">Start Free Fall</div>
+                                <div class="button" onclick="resetFreeFall()">Reset</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pendulum Motion -->
+                        <div class="simulation-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-history"></i>
+                                <h3>Pendulum Motion</h3>
+                            </div>
+                            <p>Observe a pendulum swinging back and forth</p>
+                            <div class="simulation-canvas" id="pendulumCanvas">
+                                <div id="pendulum" style="position:absolute; top:20px; left:50%; transform-origin: 50% 0;">
+                                    <div style="width:2px; height:120px; background:#333; margin:0 auto;"></div>
+                                    <div style="width:30px; height:30px; background: linear-gradient(45deg, #00b894, #00cec9); border-radius:50%; margin-top:-15px;"></div>
+                                </div>
+                            </div>
+                            <div class="data-display" id="pendulumData">
+                                Period: ~2s | Amplitude: 30°
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startPendulum()">Start Pendulum</div>
+                                <div class="button" onclick="stopPendulum()">Stop</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Gravity Ball Bounce -->
+                        <div class="simulation-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-basketball-ball"></i>
+                                <h3>Bouncing Ball</h3>
+                            </div>
+                            <p>Watch a ball bounce with decreasing height</p>
+                            <div class="simulation-canvas" id="bounceCanvas">
+                                <div id="bounceBall" style="position:absolute; top:0; left:50%; transform:translateX(-50%); width:30px; height:30px; background: linear-gradient(45deg, #0984e3, #74b9ff); border-radius:50%;"></div>
+                            </div>
+                            <div class="data-display" id="bounceData">
+                                Bounces: 0 | Energy: 100%
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startBounce()">Start Bouncing</div>
+                                <div class="button" onclick="resetBounce()">Reset</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Different Planet Gravity -->
+                        <div class="simulation-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-globe-americas"></i>
+                                <h3>Planet Gravity</h3>
+                            </div>
+                            <p>Compare gravity on different planets</p>
+                            <div class="planet-selector">
+                                <div class="planet-btn active" onclick="selectPlanet('earth')">🌍 Earth</div>
+                                <div class="planet-btn" onclick="selectPlanet('moon')">🌙 Moon</div>
+                                <div class="planet-btn" onclick="selectPlanet('mars')">🔴 Mars</div>
+                            </div>
+                            <div class="simulation-canvas" id="planetCanvas">
+                                <div id="planetBall" style="position:absolute; top:0; left:50%; transform:translateX(-50%); width:30px; height:30px; background: linear-gradient(45deg, #a29bfe, #6c5ce7); border-radius:50%;"></div>
+                            </div>
+                            <div class="data-display" id="planetData">
+                                Planet: Earth | Gravity: 9.8 m/s²
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startPlanetDrop()">Start Drop</div>
+                                <div class="button" onclick="resetPlanetDrop()">Reset</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <div class="button" onclick="showLearning()">📚 What Did We Learn?</div>
+                        <div class="button" onclick="renderMap()">← Back to Map</div>
+                    </div>
+                    
+                    <div id="learningSection" style="display: none; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                        <h3>📚 Gravity Learning Concepts</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                            <div>
+                                <h4>Free-Fall Simulator</h4>
+                                <p>• Objects accelerate at 9.8 m/s² on Earth</p>
+                                <p>• Velocity increases linearly with time</p>
+                                <p>• Distance increases with the square of time</p>
+                            </div>
+                            <div>
+                                <h4>Pendulum Motion</h4>
+                                <p>• Gravity provides restoring force</p>
+                                <p>• Period depends on length, not mass</p>
+                                <p>• Demonstrates simple harmonic motion</p>
+                            </div>
+                            <div>
+                                <h4>Bouncing Ball</h4>
+                                <p>• Energy is lost with each bounce</p>
+                                <p>• Height decreases exponentially</p>
+                                <p>• Real-world objects aren't perfectly elastic</p>
+                            </div>
+                            <div>
+                                <h4>Planet Gravity</h4>
+                                <p>• Gravity varies by planetary mass</p>
+                                <p>• Moon: 1.6 m/s² (16% of Earth)</p>
+                                <p>• Mars: 3.7 m/s² (38% of Earth)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Sandbox Simulator with Magnetism
+        function renderSandboxLevels() {
+            document.getElementById("app").innerHTML = `
+                <div class="fade-in">
+                    <h2>🌀 Impossible Sandbox</h2>
+                    <p>Welcome to the physics-breaking zone! Things don't work normally here...</p>
+                    
+                    <div class="sandbox-container">
+                        <div class="simulation-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-magic"></i>
+                                <h3>Physics-Breaking Sandbox</h3>
+                            </div>
+                            <p>Create objects that defy normal physics rules</p>
+                            <div class="simulation-canvas" id="sandboxCanvas" style="height: 300px;">
+                                <!-- Balls will be added here dynamically -->
+                            </div>
+                            <div class="data-display" id="sandboxData">
+                                Physics Mode: ${sandboxGravityEnabled ? 'Normal' : 'No Gravity'} | Objects: ${sandboxBalls.length} | Magnetism: ${magnetismMode}
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="addSandboxBall()">Add Ball</div>
+                                <div class="button" onclick="clearSandbox()">Clear All</div>
+                                <div class="button" onclick="toggleGravity()">Toggle Gravity</div>
+                                <div class="button" onclick="reversePhysics()">Reverse Physics</div>
+                            </div>
+                        </div>
+                        
+                        <div class="simulation-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-magnet"></i>
+                                <h3>Magnetism Playground</h3>
+                            </div>
+                            <p>Explore magnetic attraction and repulsion forces</p>
+                            <div class="simulation-canvas" id="magnetismCanvas" style="height: 300px;">
+                                <div id="magnetNorth" style="position:absolute; top:50%; left:30%; transform:translate(-50%, -50%); width:40px; height:40px; background: linear-gradient(45deg, #e74c3c, #c0392b); border-radius:50%; border: 2px solid #c0392b;">
+                                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:white; font-weight:bold; font-size:12px;">N</div>
+                                </div>
+                                <div id="magnetSouth" style="position:absolute; top:50%; left:70%; transform:translate(-50%, -50%); width:40px; height:40px; background: linear-gradient(45deg, #3498db, #2980b9); border-radius:50%; border: 2px solid #2980b9;">
+                                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:white; font-weight:bold; font-size:12px;">S</div>
+                                </div>
+                                <div id="metalObject" style="position:absolute; top:20%; left:50%; transform:translate(-50%, -50%); width:30px; height:30px; background: linear-gradient(45deg, #95a5a6, #7f8c8d); border-radius:50%;"></div>
+                            </div>
+                            <div class="magnet-controls">
+                                <div class="magnet-btn ${magnetismMode === 'off' ? 'active' : ''}" onclick="setMagnetismMode('off')">Off</div>
+                                <div class="magnet-btn attract ${magnetismMode === 'attract' ? 'active' : ''}" onclick="setMagnetismMode('attract')">Attract</div>
+                                <div class="magnet-btn repel ${magnetismMode === 'repel' ? 'active' : ''}" onclick="setMagnetismMode('repel')">Repel</div>
+                            </div>
+                            <div class="data-display" id="magnetismData">
+                                Magnetic Force: 0N | Distance: 100px
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startMagnetism()">Start Magnetism</div>
+                                <div class="button" onclick="resetMagnetism()">Reset</div>
+                            </div>
+                        </div>
+                        
+                        <div class="simulation-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-water"></i>
+                                <h3>Water Uphill Flow</h3>
+                            </div>
+                            <p>Watch water flow uphill against gravity</p>
+                            <div class="simulation-canvas" id="waterCanvas">
+                                <div id="waterFlow" style="position:absolute; bottom:0; left:0; width:100%; height:0%; background: linear-gradient(to top, #74b9ff, #0984e3); transition: height 2s;"></div>
+                                <div style="position:absolute; bottom:0; left:0; width:100%; text-align:center; color:white; font-weight:bold;">WATER FLOWING UPHILL</div>
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startWaterFlow()">Start Water Flow</div>
+                                <div class="button" onclick="resetWaterFlow()">Reset</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <div class="button" onclick="renderMap()">← Back to Map</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Enhanced Competitions with Working Games
+        function renderCompetitionLevels() {
+            document.getElementById("app").innerHTML = `
+                <div class="fade-in">
+                    <h2>🏆 Competitions</h2>
+                    <p>Compete with peers at your level for cash prizes!</p>
+                    <div class="prize-indicator">💰 Top ${featureLevels.competition.current * 2} win real money!</div>
+                    
+                    <div class="competition-container">
+                        <!-- Reaction Time Game -->
+                        <div class="game-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-bolt"></i>
+                                <h3>Reaction Time Test</h3>
+                            </div>
+                            <p>Test how fast you can react to visual stimuli</p>
+                            <div class="simulation-canvas" id="reactionCanvas" style="cursor: pointer;">
+                                <div id="reactionDisplay" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:1.5rem; font-weight:bold;">
+                                    Click when color changes!
+                                </div>
+                            </div>
+                            <div class="data-display" id="reactionData">
+                                Best Time: -- | Current: --
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startReactionGame()">Start Game</div>
+                                <div class="button" onclick="resetReactionGame()">Reset</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Memory Game -->
+                        <div class="game-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-brain"></i>
+                                <h3>Memory Challenge</h3>
+                            </div>
+                            <p>Remember and repeat the pattern</p>
+                            <div class="simulation-canvas" id="memoryCanvas" style="padding: 20px;">
+                                <div id="memoryDisplay" style="text-align:center; margin-bottom:15px; font-weight:bold; min-height:30px;">
+                                    Click Start to begin!
+                                </div>
+                                <div class="memory-grid" id="memoryGrid">
+                                    <div class="memory-cell" onclick="memoryCellClick(0)">1</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(1)">2</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(2)">3</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(3)">4</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(4)">5</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(5)">6</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(6)">7</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(7)">8</div>
+                                    <div class="memory-cell" onclick="memoryCellClick(8)">9</div>
+                                </div>
+                            </div>
+                            <div class="data-display" id="memoryData">
+                                Level: 1 | Score: 0 | Sequence: --
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startMemoryGame()">Start Game</div>
+                                <div class="button" onclick="resetMemoryGame()">Reset</div>
+                            </div>
+                        </div>
+
+                        <!-- Math Challenge -->
+                        <div class="game-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-calculator"></i>
+                                <h3>Math Blitz</h3>
+                            </div>
+                            <p>Solve math problems as fast as you can</p>
+                            <div class="simulation-canvas" id="mathCanvas">
+                                <div id="mathProblem" style="position:absolute; top:40%; left:50%; transform:translate(-50%, -50%); font-size:1.5rem; font-weight:bold;">
+                                    Ready?
+                                </div>
+                                <input type="number" id="mathAnswer" class="math-input" placeholder="Answer" style="position:absolute; top:60%; left:50%; transform:translate(-50%, -50%);">
+                            </div>
+                            <div class="data-display" id="mathData">
+                                Correct: 0 | Time: 30s
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startMathGame()">Start Game</div>
+                                <div class="button" onclick="checkMathAnswer()">Submit</div>
+                                <div class="button" onclick="resetMathGame()">Reset</div>
+                            </div>
+                        </div>
+
+                        <!-- Physics Quiz -->
+                        <div class="game-box">
+                            <div class="simulation-title">
+                                <i class="fas fa-atom"></i>
+                                <h3>Physics Quiz</h3>
+                            </div>
+                            <p>Test your physics knowledge</p>
+                            <div class="simulation-canvas" id="physicsCanvas" style="padding: 20px; text-align: left; height: 250px;">
+                                <div id="physicsQuestion" style="margin-bottom: 15px; font-weight: bold;">
+                                    Click Start to begin the quiz!
+                                </div>
+                                <div id="physicsOptions">
+                                    <!-- Options will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="data-display" id="physicsData">
+                                Score: 0/5 | Question: 0/5
+                            </div>
+                            <div class="simulation-controls">
+                                <div class="button" onclick="startPhysicsQuiz()">Start Quiz</div>
+                                <div class="button" onclick="submitPhysicsAnswer()">Submit Answer</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <div class="button" onclick="renderMap()">← Back to Map</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Gravity Functions
+        function startFreeFall() {
+            clearInterval(freeFallInterval);
+            const ball = document.getElementById('freeFallBall');
+            const dataDisplay = document.getElementById('freeFallData');
+            let time = 0;
+            let position = 0;
+            let velocity = 0;
+            
+            ball.style.top = '0px';
+            
+            freeFallInterval = setInterval(() => {
+                time += 0.1;
+                velocity = gravityConstants.earth * time;
+                position = 0.5 * gravityConstants.earth * time * time;
+                
+                const pixelPosition = Math.min(position * 5, 170);
+                
+                ball.style.top = `${pixelPosition}px`;
+                dataDisplay.textContent = `Time: ${time.toFixed(1)}s | Velocity: ${velocity.toFixed(1)} m/s | Distance: ${position.toFixed(1)} m`;
+                
+                if (pixelPosition >= 170) {
+                    clearInterval(freeFallInterval);
+                    dataDisplay.textContent += ' - REACHED GROUND!';
+                }
+            }, 100);
+        }
+
+        function resetFreeFall() {
+            clearInterval(freeFallInterval);
+            const ball = document.getElementById('freeFallBall');
+            const dataDisplay = document.getElementById('freeFallData');
+            
+            ball.style.top = '0px';
+            dataDisplay.textContent = 'Time: 0s | Velocity: 0 m/s | Distance: 0 m';
+        }
+
+        function startPendulum() {
+            clearInterval(pendulumInterval);
+            const pendulum = document.getElementById('pendulum');
+            const dataDisplay = document.getElementById('pendulumData');
+            let time = 0;
+            
+            pendulumInterval = setInterval(() => {
+                time += 0.1;
+                const angle = 30 * Math.sin(time * Math.PI);
+                pendulum.style.transform = `rotate(${angle}deg)`;
+                
+                dataDisplay.textContent = `Time: ${time.toFixed(1)}s | Angle: ${angle.toFixed(1)}°`;
+            }, 100);
+        }
+
+        function stopPendulum() {
+            clearInterval(pendulumInterval);
+        }
+
+        function startBounce() {
+            clearInterval(bounceInterval);
+            const ball = document.getElementById('bounceBall');
+            const dataDisplay = document.getElementById('bounceData');
+            let height = 0;
+            let velocity = 0;
+            let bounces = 0;
+            let energy = 100;
+            
+            ball.style.top = '0px';
+            
+            bounceInterval = setInterval(() => {
+                velocity += gravityConstants.earth * 0.1;
+                height += velocity;
+                
+                const pixelHeight = Math.max(170 - height * 5, 0);
+                
+                ball.style.top = `${pixelHeight}px`;
+                
+                if (pixelHeight >= 170) {
+                    velocity = -velocity * 0.7;
+                    bounces++;
+                    energy *= 0.7;
+                    
+                    if (energy < 5) {
+                        clearInterval(bounceInterval);
+                        dataDisplay.textContent = `Bounces: ${bounces} | Energy: ${energy.toFixed(1)}% - STOPPED`;
+                        return;
+                    }
+                }
+                
+                dataDisplay.textContent = `Bounces: ${bounces} | Energy: ${energy.toFixed(1)}%`;
+            }, 100);
+        }
+
+        function resetBounce() {
+            clearInterval(bounceInterval);
+            const ball = document.getElementById('bounceBall');
+            const dataDisplay = document.getElementById('bounceData');
+            
+            ball.style.top = '0px';
+            dataDisplay.textContent = 'Bounces: 0 | Energy: 100%';
+        }
+
+        function selectPlanet(planet) {
+            currentPlanet = planet;
+            
+            document.querySelectorAll('.planet-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const dataDisplay = document.getElementById('planetData');
+            dataDisplay.textContent = `Planet: ${planet.charAt(0).toUpperCase() + planet.slice(1)} | Gravity: ${gravityConstants[planet]} m/s²`;
+            
+            resetPlanetDrop();
+        }
+
+        function startPlanetDrop() {
+            clearInterval(planetInterval);
+            const ball = document.getElementById('planetBall');
+            const dataDisplay = document.getElementById('planetData');
+            let time = 0;
+            let position = 0;
+            let velocity = 0;
+            
+            ball.style.top = '0px';
+            
+            planetInterval = setInterval(() => {
+                time += 0.1;
+                velocity = gravityConstants[currentPlanet] * time;
+                position = 0.5 * gravityConstants[currentPlanet] * time * time;
+                
+                const pixelPosition = Math.min(position * 5, 170);
+                
+                ball.style.top = `${pixelPosition}px`;
+                dataDisplay.textContent = `Planet: ${currentPlanet.charAt(0).toUpperCase() + currentPlanet.slice(1)} | Time: ${time.toFixed(1)}s | Velocity: ${velocity.toFixed(1)} m/s`;
+                
+                if (pixelPosition >= 170) {
+                    clearInterval(planetInterval);
+                    dataDisplay.textContent += ' - REACHED GROUND!';
+                }
+            }, 100);
+        }
+
+        function resetPlanetDrop() {
+            clearInterval(planetInterval);
+            const ball = document.getElementById('planetBall');
+            const dataDisplay = document.getElementById('planetData');
+            
+            ball.style.top = '0px';
+            dataDisplay.textContent = `Planet: ${currentPlanet.charAt(0).toUpperCase() + currentPlanet.slice(1)} | Gravity: ${gravityConstants[currentPlanet]} m/s²`;
+        }
+
+        function showLearning() {
+            const section = document.getElementById('learningSection');
+            section.style.display = section.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Sandbox Functions
+        function addSandboxBall() {
+            const canvas = document.getElementById('sandboxCanvas');
+            const ball = document.createElement('div');
+            const x = Math.random() * (canvas.offsetWidth - 30);
+            const color = `#${Math.floor(Math.random()*16777215).toString(16)}`;
+            
+            ball.style.position = 'absolute';
+            ball.style.left = `${x}px`;
+            ball.style.top = '0px';
+            ball.style.width = '30px';
+            ball.style.height = '30px';
+            ball.style.background = `linear-gradient(45deg, ${color}, #${Math.floor(Math.random()*16777215).toString(16)})`;
+            ball.style.borderRadius = '50%';
+            ball.style.cursor = 'pointer';
+            ball.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+            
+            // Make balls interactive based on physics settings
+            ball.onclick = function() {
+                if (sandboxPhysicsReversed) {
+                    this.style.transition = 'transform 1s ease';
+                    this.style.transform = `translateY(-270px) rotate(-180deg)`;
+                } else if (!sandboxGravityEnabled) {
+                    this.style.transition = 'transform 1s ease';
+                    this.style.transform = `translateY(0) rotate(0deg)`;
+                } else {
+                    this.style.transition = 'transform 1s ease';
+                    this.style.transform = `translateY(270px) rotate(180deg)`;
+                }
+            };
+            
+            canvas.appendChild(ball);
+            sandboxBalls.push(ball);
+            
+            const dataDisplay = document.getElementById('sandboxData');
+            dataDisplay.textContent = `Physics Mode: ${sandboxGravityEnabled ? 'Normal' : 'No Gravity'} | Objects: ${sandboxBalls.length} | Magnetism: ${magnetismMode}`;
+        }
+
+        function clearSandbox() {
+            const canvas = document.getElementById('sandboxCanvas');
+            canvas.innerHTML = '';
+            sandboxBalls = [];
+            
+            const dataDisplay = document.getElementById('sandboxData');
+            dataDisplay.textContent = `Physics Mode: ${sandboxGravityEnabled ? 'Normal' : 'No Gravity'} | Objects: 0 | Magnetism: ${magnetismMode}`;
+        }
+
+        function toggleGravity() {
+            sandboxGravityEnabled = !sandboxGravityEnabled;
+            const dataDisplay = document.getElementById('sandboxData');
+            dataDisplay.textContent = `Physics Mode: ${sandboxGravityEnabled ? 'Normal' : 'No Gravity'} | Objects: ${sandboxBalls.length} | Magnetism: ${magnetismMode}`;
+            
+            // Update all balls to reflect gravity change
+            sandboxBalls.forEach(ball => {
+                if (!sandboxGravityEnabled) {
+                    ball.style.transition = 'none';
+                    ball.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        function reversePhysics() {
+            sandboxPhysicsReversed = !sandboxPhysicsReversed;
+            const dataDisplay = document.getElementById('sandboxData');
+            let modeText = sandboxGravityEnabled ? 'Normal' : 'No Gravity';
+            if (sandboxPhysicsReversed) {
+                modeText = 'Reversed Physics';
+            }
+            dataDisplay.textContent = `Physics Mode: ${modeText} | Objects: ${sandboxBalls.length} | Magnetism: ${magnetismMode}`;
+        }
+
+        function startWaterFlow() {
+            const water = document.getElementById('waterFlow');
+            water.style.height = '100%';
+        }
+
+        function resetWaterFlow() {
+            const water = document.getElementById('waterFlow');
+            water.style.height = '0%';
+        }
+
+        // Magnetism Functions
+        function setMagnetismMode(mode) {
+            magnetismMode = mode;
+            
+            // Update button states
+            document.querySelectorAll('.magnet-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const dataDisplay = document.getElementById('magnetismData');
+            dataDisplay.textContent = `Magnetic Force: ${mode === 'off' ? '0N' : mode === 'attract' ? '+5N' : '-5N'} | Distance: 100px`;
+        }
+
+        function startMagnetism() {
+            if (magnetismMode === 'off') {
+                resetMagnetism();
+                return;
+            }
+            
+            clearInterval(magnetismInterval);
+            const metalObject = document.getElementById('metalObject');
+            const dataDisplay = document.getElementById('magnetismData');
+            
+            let metalY = 20;
+            const targetY = magnetismMode === 'attract' ? 80 : 20;
+            const direction = magnetismMode === 'attract' ? 1 : -1;
+            
+            magnetismInterval = setInterval(() => {
+                // Calculate distance to center (50%)
+                const distance = Math.abs(50 - metalY);
+                
+                // Move metal object based on magnetism mode
+                if (magnetismMode === 'attract') {
+                    metalY += direction * 2;
+                    if (metalY >= targetY) metalY = targetY;
+                } else if (magnetismMode === 'repel') {
+                    metalY += direction * 2;
+                    if (metalY <= targetY) metalY = targetY;
+                }
+                
+                metalObject.style.top = `${metalY}%`;
+                
+                // Update data display
+                dataDisplay.textContent = `Magnetic Force: ${magnetismMode === 'attract' ? '+5N' : '-5N'} | Distance: ${distance}px`;
+                
+                // Stop if reached target
+                if ((magnetismMode === 'attract' && metalY >= targetY) || 
+                    (magnetismMode === 'repel' && metalY <= targetY)) {
+                    clearInterval(magnetismInterval);
+                }
+            }, 100);
+        }
+
+        function resetMagnetism() {
+            clearInterval(magnetismInterval);
+            const metalObject = document.getElementById('metalObject');
+            metalObject.style.top = '20%';
+            
+            const dataDisplay = document.getElementById('magnetismData');
+            dataDisplay.textContent = `Magnetic Force: 0N | Distance: 100px`;
+        }
+
+        // Memory Game Functions
+        function startMemoryGame() {
+            memorySequence = [];
+            playerSequence = [];
+            memoryLevel = 1;
+            memoryScore = 0;
+            memoryGameActive = true;
+            memoryShowingPattern = true;
+            
+            const display = document.getElementById('memoryDisplay');
+            const dataDisplay = document.getElementById('memoryData');
+            
+            display.textContent = 'Watch the pattern carefully!';
+            dataDisplay.textContent = `Level: ${memoryLevel} | Score: ${memoryScore} | Sequence: --`;
+            
+            // Generate first sequence
+            generateMemorySequence();
+            showMemoryPattern();
+        }
+
+        function generateMemorySequence() {
+            // Add one new random number to the sequence
+            const newNumber = Math.floor(Math.random() * 9);
+            memorySequence.push(newNumber);
+        }
+
+        function showMemoryPattern() {
+            memoryShowingPattern = true;
+            const cells = document.querySelectorAll('.memory-cell');
+            
+            // Reset all cells
+            cells.forEach(cell => {
+                cell.classList.remove('active');
+            });
+            
+            // Show the pattern
+            let i = 0;
+            const showNext = () => {
+                if (i < memorySequence.length) {
+                    const cellIndex = memorySequence[i];
+                    cells[cellIndex].classList.add('active');
+                    
+                    setTimeout(() => {
+                        cells[cellIndex].classList.remove('active');
+                        i++;
+                        setTimeout(showNext, 300);
+                    }, 600);
+                } else {
+                    memoryShowingPattern = false;
+                    document.getElementById('memoryDisplay').textContent = 'Your turn! Repeat the pattern.';
+                }
+            };
+            
+            showNext();
+        }
+
+        function memoryCellClick(cellIndex) {
+            if (!memoryGameActive || memoryShowingPattern) return;
+            
+            const cells = document.querySelectorAll('.memory-cell');
+            const dataDisplay = document.getElementById('memoryData');
+            
+            // Add to player sequence
+            playerSequence.push(cellIndex);
+            
+            // Visual feedback
+            cells[cellIndex].classList.add('active');
+            setTimeout(() => {
+                cells[cellIndex].classList.remove('active');
+            }, 300);
+            
+            // Check if correct
+            const currentIndex = playerSequence.length - 1;
+            if (playerSequence[currentIndex] !== memorySequence[currentIndex]) {
+                // Wrong sequence
+                memoryGameActive = false;
+                cells[cellIndex].classList.add('wrong');
+                document.getElementById('memoryDisplay').textContent = 'Game Over! Wrong sequence.';
+                dataDisplay.textContent = `Level: ${memoryLevel} | Score: ${memoryScore} | Game Over!`;
+            } else {
+                // Correct so far
+                dataDisplay.textContent = `Level: ${memoryLevel} | Score: ${memoryScore} | Sequence: ${playerSequence.join(',')}`;
+                
+                // Check if sequence complete
+                if (playerSequence.length === memorySequence.length) {
+                    memoryScore += memoryLevel * 10;
+                    memoryLevel++;
+                    playerSequence = [];
+                    
+                    if (memoryLevel > 5) {
+                        // Game won
+                        memoryGameActive = false;
+                        document.getElementById('memoryDisplay').textContent = 'You won! Amazing memory!';
+                        dataDisplay.textContent = `Level: ${memoryLevel} | Score: ${memoryScore} | You Win!`;
+                    } else {
+                        // Next level
+                        memoryShowingPattern = true;
+                        document.getElementById('memoryDisplay').textContent = 'Good! Next level...';
+                        setTimeout(() => {
+                            generateMemorySequence();
+                            showMemoryPattern();
+                            dataDisplay.textContent = `Level: ${memoryLevel} | Score: ${memoryScore} | Sequence: --`;
+                        }, 1500);
+                    }
+                }
+            }
+        }
+
+        function resetMemoryGame() {
+            memoryGameActive = false;
+            memoryShowingPattern = false;
+            const cells = document.querySelectorAll('.memory-cell');
+            cells.forEach(cell => {
+                cell.classList.remove('active', 'correct', 'wrong');
+            });
+            
+            document.getElementById('memoryDisplay').textContent = 'Click Start to begin!';
+            document.getElementById('memoryData').textContent = 'Level: 1 | Score: 0 | Sequence: --';
+        }
+
+        // Math Game Functions
+        function startMathGame() {
+            mathGameActive = true;
+            mathScore = 0;
+            mathTimeLeft = 30;
+            
+            const problemDisplay = document.getElementById('mathProblem');
+            const dataDisplay = document.getElementById('mathData');
+            const answerInput = document.getElementById('mathAnswer');
+            
+            answerInput.value = '';
+            answerInput.disabled = false;
+            
+            generateMathProblem();
+            dataDisplay.textContent = `Correct: ${mathScore} | Time: ${mathTimeLeft}s`;
+            
+            // Start timer
+            clearInterval(mathInterval);
+            mathInterval = setInterval(() => {
+                mathTimeLeft--;
+                dataDisplay.textContent = `Correct: ${mathScore} | Time: ${mathTimeLeft}s`;
+                
+                if (mathTimeLeft <= 0) {
+                    endMathGame();
+                }
+            }, 1000);
+        }
+
+        function generateMathProblem() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            const operators = ['+', '-', '*'];
+            const operator = operators[Math.floor(Math.random() * operators.length)];
+            
+            let answer;
+            switch(operator) {
+                case '+': answer = num1 + num2; break;
+                case '-': answer = num1 - num2; break;
+                case '*': answer = num1 * num2; break;
+            }
+            
+            const problemDisplay = document.getElementById('mathProblem');
+            problemDisplay.textContent = `${num1} ${operator} ${num2} = ?`;
+            
+            currentMathAnswer = answer;
+        }
+
+        function checkMathAnswer() {
+            if (!mathGameActive) return;
+            
+            const answerInput = document.getElementById('mathAnswer');
+            const userAnswer = parseInt(answerInput.value);
+            const dataDisplay = document.getElementById('mathData');
+            
+            if (userAnswer === currentMathAnswer) {
+                mathScore++;
+                dataDisplay.textContent = `Correct: ${mathScore} | Time: ${mathTimeLeft}s ✓`;
+                showNotification('Correct! +1 point');
+            } else {
+                dataDisplay.textContent = `Correct: ${mathScore} | Time: ${mathTimeLeft}s ✗`;
+                showNotification('Wrong! Try another one');
+            }
+            
+            answerInput.value = '';
+            generateMathProblem();
+        }
+
+        function endMathGame() {
+            mathGameActive = false;
+            clearInterval(mathInterval);
+            
+            const answerInput = document.getElementById('mathAnswer');
+            const problemDisplay = document.getElementById('mathProblem');
+            const dataDisplay = document.getElementById('mathData');
+            
+            answerInput.disabled = true;
+            problemDisplay.textContent = `Game Over! Score: ${mathScore}`;
+            dataDisplay.textContent = `Final Score: ${mathScore} | Time: 0s`;
+            
+            showNotification(`Math Blitz Complete! Final Score: ${mathScore}`);
+        }
+
+        function resetMathGame() {
+            clearInterval(mathInterval);
+            mathGameActive = false;
+            
+            const problemDisplay = document.getElementById('mathProblem');
+            const answerInput = document.getElementById('mathAnswer');
+            const dataDisplay = document.getElementById('mathData');
+            
+            problemDisplay.textContent = 'Ready?';
+            answerInput.value = '';
+            answerInput.disabled = false;
+            dataDisplay.textContent = 'Correct: 0 | Time: 30s';
+        }
+
+        // Physics Quiz Functions
+        function startPhysicsQuiz() {
+            currentPhysicsQuestion = 0;
+            physicsScore = 0;
+            
+            const dataDisplay = document.getElementById('physicsData');
+            dataDisplay.textContent = `Score: ${physicsScore}/${physicsQuestions.length} | Question: ${currentPhysicsQuestion + 1}/${physicsQuestions.length}`;
+            
+            loadPhysicsQuestion();
+        }
+
+        function loadPhysicsQuestion() {
+            if (currentPhysicsQuestion >= physicsQuestions.length) {
+                endPhysicsQuiz();
+                return;
+            }
+            
+            const question = physicsQuestions[currentPhysicsQuestion];
+            const questionDisplay = document.getElementById('physicsQuestion');
+            const optionsContainer = document.getElementById('physicsOptions');
+            const dataDisplay = document.getElementById('physicsData');
+            
+            questionDisplay.textContent = question.question;
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'physics-option';
+                optionElement.textContent = option;
+                optionElement.onclick = function() {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.physics-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    this.dataset.index = index;
+                };
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            dataDisplay.textContent = `Score: ${physicsScore}/${physicsQuestions.length} | Question: ${currentPhysicsQuestion + 1}/${physicsQuestions.length}`;
+        }
+
+        function submitPhysicsAnswer() {
+            const selectedOption = document.querySelector('.physics-option.selected');
+            
+            if (!selectedOption) {
+                showNotification('Please select an answer!');
+                return;
+            }
+            
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            const correctIndex = physicsQuestions[currentPhysicsQuestion].correct;
+            
+            if (selectedIndex === correctIndex) {
+                physicsScore++;
+                showNotification('Correct! Well done!');
+            } else {
+                showNotification('Incorrect! The right answer was: ' + physicsQuestions[currentPhysicsQuestion].options[correctIndex]);
+            }
+            
+            currentPhysicsQuestion++;
+            loadPhysicsQuestion();
+        }
+
+        function endPhysicsQuiz() {
+            const questionDisplay = document.getElementById('physicsQuestion');
+            const optionsContainer = document.getElementById('physicsOptions');
+            const dataDisplay = document.getElementById('physicsData');
+            
+            questionDisplay.textContent = `Quiz Complete! Final Score: ${physicsScore}/${physicsQuestions.length}`;
+            optionsContainer.innerHTML = '';
+            dataDisplay.textContent = `Final Score: ${physicsScore}/${physicsQuestions.length}`;
+            
+            showNotification(`Physics Quiz Complete! Score: ${physicsScore}/${physicsQuestions.length}`);
+        }
+
+        // Competition Games Functions
+        function startReactionGame() {
+            const canvas = document.getElementById('reactionCanvas');
+            const display = document.getElementById('reactionDisplay');
+            const dataDisplay = document.getElementById('reactionData');
+            
+            let startTime;
+            let waiting = true;
+            
+            canvas.style.backgroundColor = '#f8f9fa';
+            display.textContent = 'Wait for color change...';
+            
+            // Random delay between 1-5 seconds
+            const delay = Math.random() * 4000 + 1000;
+            
+            setTimeout(() => {
+                canvas.style.backgroundColor = '#2ecc71'; // Green
+                display.textContent = 'CLICK NOW!';
+                startTime = new Date().getTime();
+                waiting = false;
+                
+                canvas.onclick = function() {
+                    if (!waiting) {
+                        const reactionTime = new Date().getTime() - startTime;
+                        dataDisplay.textContent = `Best Time: ${reactionTime}ms | Current: ${reactionTime}ms`;
+                        canvas.style.backgroundColor = '#f8f9fa';
+                        display.textContent = 'Click to play again!';
+                        waiting = true;
+                    }
+                };
+            }, delay);
+        }
+
+        function resetReactionGame() {
+            const canvas = document.getElementById('reactionCanvas');
+            const display = document.getElementById('reactionDisplay');
+            const dataDisplay = document.getElementById('reactionData');
+            
+            canvas.style.backgroundColor = '#f8f9fa';
+            display.textContent = 'Click when color changes!';
+            dataDisplay.textContent = 'Best Time: -- | Current: --';
+        }
+
+        // Placeholder functions for other sections
+        function renderGarden() {
+            document.getElementById("app").innerHTML = `
+                <div class="fade-in">
+                    <h2>🌱 Your Progress Garden</h2>
+                    <p>Your learning journey is growing!</p>
+                    <div style="text-align: center; margin: 40px 0;">
+                        <div style="font-size: 8rem;">🌿</div>
+                        <p>Keep exploring to grow your garden!</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="button" onclick="renderMap()">← Back to Map</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLeaderboard() {
+            document.getElementById("app").innerHTML = `
+                <div class="fade-in">
+                    <h2>🏆 Curiosity Leaderboard</h2>
+                    <p>Top explorers based on XP earned</p>
+                    <div style="text-align: center; margin: 40px 0;">
+                        <div style="font-size: 4rem;">👑</div>
+                        <p>${currentUser.name}, you're currently in training!</p>
+                        <p>Complete more activities to climb the leaderboard!</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="button" onclick="renderMap()">← Back to Map</div>
+                    </div>
+                </div>
+            `;
+        }
+
+
+
+        
+        // Initialize the app with welcome page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWelcome();
+        });
+    </script>
+</body>
+</html>

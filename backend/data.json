@@ -1,0 +1,15 @@
+{
+    "users": [
+        {
+            "name": "suppu",
+            "xp": 0,
+            "level": 1
+        },
+        {
+            "name": "",
+            "xp": 0,
+            "level": 1
+        }
+    ],
+    "leaderboard": []
+}
